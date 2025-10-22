@@ -42,6 +42,12 @@ class MainActivity : AppCompatActivity() {
                     inputpass2.error = "Password tidak sama"
                     return@setOnClickListener
                 }
+                if (nama.isEmpty() || username.isEmpty() || umur.isEmpty() ||
+                    email.isEmpty() || password.isEmpty() || password2.isEmpty())
+                {
+                    btnSubmit.error = "Harap Isi Semua Formulir"
+                    return@setOnClickListener
+                }
 
                 val intent = Intent(this@MainActivity, ResultActivity::class.java)
                     .putExtra(DATA_NAMA, nama)
